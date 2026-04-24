@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Developer with AI | LoopLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<style>
+:root {
+  --orange: #FF5C00;
+  --orange-light: #FF8A3D;
+  --dark: #0A0A0A;
+  --dark2: #111111;
+  --dark3: #1A1A1A;
+  --mid: #2A2A2A;
+  --text: #E8E8E8;
+  --muted: #888;
+  --white: #FFFFFF;
+  --border: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+  padding-bottom: 72px;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Clash Display', sans-serif;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.3;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--orange); }
+
+.nav-cta {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,92,0,0.18) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.hero-glow2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,92,0,0.08) 0%, transparent 70%);
+  bottom: 50px;
+  left: -100px;
+  pointer-events: none;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,92,0,0.12);
+  border: 1px solid rgba(255,92,0,0.3);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: var(--orange-light);
+  font-weight: 500;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
+
+.badge-pill::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.hero-title .accent {
+  color: var(--orange);
+  display: inline-block;
+  position: relative;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.price-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.price-old {
+  font-size: 20px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.price-new {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 52px;
+  color: var(--orange);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.price-badge {
+  background: #1a3a1a;
+  color: #4ade80;
+  border: 1px solid #2a5a2a;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.timer-wrap span.t {
+  background: var(--mid);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--orange);
+  font-size: 18px;
+  font-weight: 500;
+  min-width: 52px;
+  text-align: center;
+}
+
+.btn-group-hero {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary-cta {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 10px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+  box-shadow: 0 0 40px rgba(255,92,0,0.3);
+  letter-spacing: 0.2px;
+  animation: btnShake 4s ease-in-out infinite;
+}
+
+@keyframes btnShake {
+  0%, 80%, 100% { transform: translateX(0); }
+  82% { transform: translateX(-5px); }
+  84% { transform: translateX(5px); }
+  86% { transform: translateX(-5px); }
+  88% { transform: translateX(5px); }
+  90% { transform: translateX(-3px); }
+  92% { transform: translateX(3px); }
+  94% { transform: translateX(0); }
+}
+
+.btn-primary-cta:hover {
+  background: var(--orange-light);
+  transform: translateY(-3px);
+  box-shadow: 0 0 60px rgba(255,92,0,0.45);
+  animation-play-state: paused;
+}
+
+.btn-secondary-cta {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 16px 36px;
+  border-radius: 10px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-secondary-cta:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* HERO VISUAL */
+.hero-visual {
+  position: relative;
+}
+
+.code-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  position: relative;
+  overflow: hidden;
+}
+
+.code-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--orange-light), transparent);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.code-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.code-dots span:nth-child(1) { background: #FF5F57; }
+.code-dots span:nth-child(2) { background: #FEBC2E; }
+.code-dots span:nth-child(3) { background: #28C840; }
+
+.code-kw { color: #FF79C6; }
+.code-fn { color: #50FA7B; }
+.code-str { color: #F1FA8C; }
+.code-cm { color: #555; }
+.code-var { color: #8BE9FD; }
+.code-num { color: var(--orange-light); }
+
+.floating-badge {
+  position: absolute;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  white-space: nowrap;
+}
+
+.fb1 { bottom: -20px; left: -30px; animation: float 3s ease-in-out infinite; }
+.fb2 { top: -20px; right: -20px; animation: float 3s ease-in-out infinite 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.fb-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* METRICS */
+#metrics {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--dark2);
+}
+
+.metric-item {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+.metric-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--border);
+}
+
+.metric-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* SECTIONS */
+section { padding: 100px 0; }
+
+.section-label {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--orange);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* OVERVIEW */
+#overview { background: var(--dark); }
+
+.overview-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.overview-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+}
+
+.overview-card p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+/* PROJECTS */
+#projects { background: var(--dark2); }
+
+.project-card {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  height: 100%;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  border-color: rgba(255,92,0,0.4);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.project-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(255,92,0,0.12);
+  border: 1px solid rgba(255,92,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.project-card h5 {
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.project-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.project-card ul li {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-card ul li::before {
+  content: '→';
+  color: var(--orange);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.project-card ul li:last-child { border-bottom: none; }
+
+/* ROADMAP */
+#roadmap { background: var(--dark); }
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.tl-item {
+  background: var(--dark2);
+  padding: 32px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.tl-item:hover { background: var(--dark3); }
+
+.tl-week {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--orange);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.tl-item h5 {
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+.tl-item ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tl-item ul li {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 5px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tl-item ul li::before {
+  content: '·';
+  color: var(--orange);
+  font-size: 20px;
+  line-height: 0;
+  margin-top: 2px;
+}
+
+/* INSTRUCTOR */
+#instructor { background: var(--dark2); }
+
+.instructor-photo {
+  width: 75%;
+  aspect-ratio: 1/1;
+  border-radius: 20px;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--muted);
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.instructor-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(255,92,0,0.12) 0%, transparent 70%);
+}
+
+.instructor-photo-placeholder {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: var(--mid);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  position: relative; z-index: 1;
+}
+
+.instructor-name-card {
+  margin-top: 20px;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.instructor-name-card .name { font-size: 18px; color: var(--white); font-weight: 700; font-family: 'Clash Display', sans-serif; letter-spacing: -0.3px; }
+.instructor-name-card .role { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+.gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, rgba(255,180,0,0.15), rgba(255,130,0,0.1));
+  border: 1px solid rgba(255,180,0,0.3);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #FFB400;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.2px;
+}
+
+.instructor-bio p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.instructor-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.instructor-list li {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.instructor-list li:last-child { border-bottom: none; }
+
+.instructor-list li::before {
+  content: '→';
+  color: var(--orange);
+  font-size: 12px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.list-block {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-top: 20px;
+}
+
+.list-block h6 {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 16px;
+}
+
+/* TESTIMONIALS */
+#testimonials { background: var(--dark2); }
+
+.tcard {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  height: 100%;
+  transition: 0.3s;
+}
+
+.tcard:hover {
+  border-color: rgba(255,92,0,0.3);
+  transform: translateY(-4px);
+}
+
+.stars { color: #FFB400; font-size: 16px; margin-bottom: 16px; }
+
+.tcard p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #bbb;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.tcard-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+}
+
+.tcard-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--white);
+}
+
+.tcard-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* BONUSES */
+#bonuses { background: var(--dark); }
+
+.bonus-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.bonus-card:hover {
+  border-color: rgba(255,92,0,0.4);
+  transform: translateY(-4px);
+}
+
+.bonus-icon {
+  font-size: 32px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.bonus-card h5 {
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.bonus-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* CERTIFICATE */
+#certificate { background: var(--dark2); }
+
+.cert-box {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,92,0,0.06) 0%, transparent 70%);
+}
+
+.cert-badge {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--orange);
+  background: rgba(255,92,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* FAQ */
+#faq { background: var(--dark); }
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.faq-item:hover { border-color: rgba(255,92,0,0.3); }
+
+.faq-q {
+  width: 100%;
+  background: var(--dark2);
+  color: var(--white);
+  border: none;
+  padding: 22px 28px;
+  text-align: left;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.faq-q:hover { background: var(--dark3); }
+
+.faq-arrow {
+  color: var(--orange);
+  transition: 0.3s;
+  font-size: 18px;
+}
+
+.faq-a {
+  background: var(--dark2);
+  padding: 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.faq-a.open {
+  max-height: 200px;
+  padding: 0 28px 22px;
+}
+
+.faq-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* FINAL CTA */
+#final-cta {
+  background: var(--dark2);
+  text-align: center;
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#final-cta::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,92,0,0.15) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* SCROLL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .timeline-grid { grid-template-columns: 1fr; }
+  .metric-item::after { display: none; }
+  nav { padding: 16px 20px; }
+  .hero-title { letter-spacing: -1px; }
+  .price-new { font-size: 40px; }
+}
+
+/* STICKY BOTTOM BAR */
+#sticky-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--dark2);
+  border-top: 1px solid rgba(255,92,0,0.3);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+}
+.sticky-price-old {
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+.sticky-price-new {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 30px;
+  color: var(--orange);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  animation: pricePopGlow 2s ease-in-out infinite;
+}
+@keyframes pricePopGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255,92,0,0.5), 0 0 20px rgba(255,92,0,0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255,92,0,1), 0 0 40px rgba(255,92,0,0.7), 0 0 60px rgba(255,140,60,0.4);
+  }
+}
+.sticky-badge {
+  background: #1a3a1a;
+  color: #4ade80;
+  border: 1px solid #2a5a2a;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sticky-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sticky-timer-wrap span.st {
+  background: var(--mid);
+  border: 1px solid rgba(255,92,0,0.4);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--orange);
+  font-size: 15px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255,92,0,0.8), 0 0 16px rgba(255,92,0,0.5);
+  box-shadow: 0 0 8px rgba(255,92,0,0.2), inset 0 0 8px rgba(255,92,0,0.05);
+  animation: timerGlow 1.5s ease-in-out infinite;
+}
+@keyframes timerGlow {
+  0%, 100% {
+    text-shadow: 0 0 6px rgba(255,92,0,0.7), 0 0 12px rgba(255,92,0,0.4);
+    box-shadow: 0 0 6px rgba(255,92,0,0.2), inset 0 0 6px rgba(255,92,0,0.05);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(255,92,0,1), 0 0 28px rgba(255,92,0,0.7), 0 0 42px rgba(255,140,60,0.3);
+    box-shadow: 0 0 14px rgba(255,92,0,0.4), inset 0 0 10px rgba(255,92,0,0.1);
+  }
+}
+.sticky-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+}
+@media (max-width: 576px) {
+  #sticky-bar { gap: 12px; padding: 12px 16px; }
+  .sticky-price-new { font-size: 24px; }
+  .sticky-divider { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Loop<span>Lab</span></div>
+  <button class="nav-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Enroll Now →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="badge-pill">Limited Time — 90% Off Ends Soon</div>
+        <h1 class="hero-title">
+          Become a<br>
+          <span class="accent">Developer</span><br>
+          with AI
+        </h1>
+        <p class="hero-sub">
+          Build real websites, games, and Android apps faster than ever. Master AI-powered development workflows in just 3 months.
+        </p>
+        <div class="price-block">
+          <span class="price-old">₹19,999</span>
+          <span class="price-new">₹1,999</span>
+          <span class="price-badge">90% OFF</span>
+        </div>
+        <div class="timer-wrap">
+          <span style="color:var(--muted);">Offer expires in:</span>
+          <span class="t" id="th">00</span>h
+          <span class="t" id="tm">00</span>m
+          <span class="t" id="ts">00</span>s
+        </div>
+        <div class="btn-group-hero">
+          <button class="btn-primary-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Enroll Now — ₹1,999</button>
+          <button class="btn-secondary-cta" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">See Curriculum ↓</button>
+        </div>
+      </div>
+      <div class="col-lg-6 position-relative" style="padding: 40px 20px;">
+        <div class="code-card">
+          <div class="code-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <span class="code-cm">// LoopLab — AI Dev Bootcamp</span><br>
+            <span class="code-kw">async function</span> <span class="code-fn">buildProject</span>() {<br>
+            &nbsp;&nbsp;<span class="code-kw">const</span> <span class="code-var">ai</span> = <span class="code-kw">await</span> <span class="code-fn">initAI</span>(<span class="code-str">"claude"</span>);<br>
+            &nbsp;&nbsp;<span class="code-kw">const</span> <span class="code-var">app</span> = <span class="code-kw">await</span> <span class="code-var">ai</span>.<span class="code-fn">generate</span>({<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;type: <span class="code-str">"fullstack"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;weeks: <span class="code-num">12</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;skills: [<span class="code-str">"frontend"</span>, <span class="code-str">"backend"</span>, <span class="code-str">"deploy"</span>]<br>
+            &nbsp;&nbsp;});<br>
+            &nbsp;&nbsp;<span class="code-kw">return</span> <span class="code-var">app</span>.<span class="code-fn">launch</span>(); <span class="code-cm">// 🚀</span><br>
+            }
+          </div>
+        </div>
+        <div class="floating-badge fb1">
+          <div class="fb-icon" style="background:rgba(74,222,128,0.15);">✅</div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);">Project Deployed</div>
+            <div style="font-size:14px;color:white;">AI Website Live!</div>
+          </div>
+        </div>
+        <div class="floating-badge fb2">
+          <div class="fb-icon" style="background:rgba(255,92,0,0.15);">🔥</div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);">Students enrolled</div>
+            <div style="font-size:14px;color:white;">500+ this month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3 metric-item reveal">
+        <div class="metric-num">30</div>
+        <div class="metric-label">Total Classes</div>
+      </div>
+      <div class="col-6 col-md-3 metric-item reveal">
+        <div class="metric-num">3</div>
+        <div class="metric-label">Month Program</div>
+      </div>
+      <div class="col-6 col-md-3 metric-item reveal">
+        <div class="metric-num">26+4</div>
+        <div class="metric-label">Class Structure</div>
+      </div>
+      <div class="col-6 col-md-3 metric-item reveal">
+        <div class="metric-num">4.8★</div>
+        <div class="metric-label">Student Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <span class="section-label">// program overview</span>
+        <h2 class="section-title">What You'll Actually Learn</h2>
+        <p class="section-sub">
+          This 3-month program teaches you how to build real applications using modern AI-assisted development workflows — from idea to deployment.
+        </p>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="overview-card">
+          <p>
+            You'll learn to <strong style="color:white;">build websites, develop games, and create Android apps</strong> — all using AI as your development co-pilot. No years of grinding. Just smart, structured, modern workflows.
+          </p>
+          <div style="margin-top:32px; display:flex; gap:40px; flex-wrap:wrap;">
+            <div>
+              <div style="color:var(--orange);font-size:28px;font-weight:700;font-family:'Clash Display',sans-serif;">Live Classes</div>
+              <div style="color:var(--muted);font-size:14px;">Interactive sessions</div>
+            </div>
+            <div>
+              <div style="color:var(--orange);font-size:28px;font-weight:700;font-family:'Clash Display',sans-serif;">Real Projects</div>
+              <div style="color:var(--muted);font-size:14px;">Portfolio-ready</div>
+            </div>
+            <div>
+              <div style="color:var(--orange);font-size:28px;font-weight:700;font-family:'Clash Display',sans-serif;">Mentorship</div>
+              <div style="color:var(--muted);font-size:14px;">1-on-1 support</div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <button class="btn-primary-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Join the Program →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// what you'll build</span>
+      <h2 class="section-title">3 Real Projects in 12 Weeks</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="project-card">
+          <div class="project-icon">🌐</div>
+          <h5>Responsive Dynamic Website</h5>
+          <ul>
+            <li>Responsive UI design</li>
+            <li>AI-generated frontend code</li>
+            <li>Dynamic content & interactivity</li>
+            <li>Deploy live on the web</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="project-card">
+          <div class="project-icon">🎮</div>
+          <h5>A Fun Game Using AI</h5>
+          <ul>
+            <li>Game design & mechanics</li>
+            <li>AI-assisted game coding</li>
+            <li>Sprites, levels & scoring</li>
+            <li>Publish & share your game</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="project-card">
+          <div class="project-icon">📱</div>
+          <h5>Android Mobile App</h5>
+          <ul>
+            <li>Android UI & navigation</li>
+            <li>App logic & data storage</li>
+            <li>AI-generated app code</li>
+            <li>Publish to Google Play</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// curriculum</span>
+      <h2 class="section-title">12-Week Development Roadmap</h2>
+    </div>
+    <div class="timeline-grid reveal">
+      <div class="tl-item">
+        <div class="tl-week">Weeks 01 – 02 · Month 1: Web Dev</div>
+        <h5>Web Foundations</h5>
+        <ul>
+          <li>HTML, CSS & JavaScript basics</li>
+          <li>Responsive layouts & UI design</li>
+          <li>AI-assisted frontend coding</li>
+          <li>Build your first static webpage</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Weeks 03 – 04 · Month 1: Web Dev</div>
+        <h5>Dynamic Web Development</h5>
+        <ul>
+          <li>Dynamic content & interactivity</li>
+          <li>Backend basics & databases</li>
+          <li>Deploy live website with AI</li>
+          <li>Performance & SEO basics</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Weeks 05 – 06 · Month 2: Game Dev</div>
+        <h5>Game Design Basics</h5>
+        <ul>
+          <li>Game design principles & mechanics</li>
+          <li>Game engine setup & structure</li>
+          <li>AI-assisted game coding</li>
+          <li>Characters, assets & animations</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Weeks 07 – 08 · Month 2: Game Dev</div>
+        <h5>Building the Game</h5>
+        <ul>
+          <li>Sprites, levels & scoring systems</li>
+          <li>Player controls & game logic</li>
+          <li>Publish & share your game</li>
+          <li>Sound effects & polish</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Weeks 09 – 10 · Month 3: App Dev</div>
+        <h5>Android App Foundations</h5>
+        <ul>
+          <li>Android UI & navigation design</li>
+          <li>App logic & data storage</li>
+          <li>AI-generated Android app code</li>
+          <li>API integration & user auth</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Weeks 11 – 12 · Month 3: App Dev</div>
+        <h5>App Polish & Launch</h5>
+        <ul>
+          <li>Testing, debugging & optimization</li>
+          <li>App store assets & listing</li>
+          <li>Publish to Google Play Store</li>
+          <li>App marketing & growth basics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section id="instructor">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// your mentor</span>
+      <h2 class="section-title">Meet Your Instructor</h2>
+    </div>
+    <div class="row align-items-start g-5">
+
+      <!-- LEFT: Photo + Name Card -->
+      <div class="col-lg-4 reveal">
+        <div class="instructor-photo">
+          <div class="instructor-photo-placeholder">👨‍💻</div>
+        </div>
+        <div class="instructor-name-card">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FF5C00,#FF3D00);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:white;flex-shrink:0;">A</div>
+          <div>
+            <div class="name">Aniruddha Das</div>
+            <div class="role">AI Engineer &amp; Software Developer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Bio + Lists -->
+      <div class="col-lg-8 reveal">
+        <div class="gold-badge">
+          🥇 Gold Medalist in AI Development
+        </div>
+
+        <div class="instructor-bio">
+          <p>
+            Aniruddha Das is an AI engineer and software developer specializing in modern AI-powered development workflows and intelligent software systems. With deep expertise in building web applications, games and AI-integrated platforms, he focuses on helping developers learn practical skills directly applicable to real-world projects.
+          </p>
+          <p>
+            As a Gold Medalist in AI development, Aniruddha has demonstrated exceptional technical excellence in artificial intelligence. His work combines traditional programming with modern AI tools to build powerful, efficient software solutions.
+          </p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="list-block">
+              <h6>// Achievements</h6>
+              <ul class="instructor-list">
+                <li>Gold Medalist in AI Development</li>
+                <li>Experienced AI Engineer &amp; Developer</li>
+                <li>Specializes in AI-integrated systems</li>
+                <li>Mentored 500+ students &amp; developers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button class="btn-primary-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Enroll Under Aniruddha →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// student stories</span>
+      <h2 class="section-title">What Our Students Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"This course completely changed how I build applications. I shipped my first real project in week 6!"</p>
+          <div class="tcard-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff6b00,#ff3d00);">R</div>
+            <div>
+              <div class="tcard-name">Rahul Sharma</div>
+              <div class="tcard-role">Frontend Developer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"AI tools helped me build projects 5x faster. The prompt engineering module alone was worth the price."</p>
+          <div class="tcard-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#a855f7,#6366f1);">P</div>
+            <div>
+              <div class="tcard-name">Priya Mehta</div>
+              <div class="tcard-role">Product Builder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"I had zero coding experience. After 3 months, I built and deployed a full stack app. Absolutely worth it."</p>
+          <div class="tcard-author">
+            <div class="avatar" style="background:linear-gradient(135deg,#10b981,#059669);">A</div>
+            <div>
+              <div class="tcard-name">Arjun Nair</div>
+              <div class="tcard-role">Solo Founder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section id="bonuses">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// free bonuses</span>
+      <h2 class="section-title">Everything Included</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-3 reveal">
+        <div class="bonus-card">
+          <span class="bonus-icon">🧠</span>
+          <h5>AI Prompt Library</h5>
+          <p>500+ ready-to-use prompts for coding tasks</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="bonus-card">
+          <span class="bonus-icon">📁</span>
+          <h5>Project Templates</h5>
+          <p>Starter kits for every project type</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="bonus-card">
+          <span class="bonus-icon">📚</span>
+          <h5>Developer Resources</h5>
+          <p>Curated tools, docs & references</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal">
+        <div class="bonus-card">
+          <span class="bonus-icon">⚙️</span>
+          <h5>Developer Toolkit</h5>
+          <p>Essential tools, extensions & shortcuts for faster coding</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate">
+  <div class="container">
+    <div class="cert-box reveal">
+      <div class="cert-badge">🏆</div>
+      <span class="section-label">// on completion</span>
+      <h2 class="section-title" style="margin: 12px 0;">Earn Your Certificate</h2>
+      <p style="color:var(--muted);font-size:17px;max-width:480px;margin:0 auto 32px;">
+        Complete the program and receive a verified LoopLab certificate to showcase your AI development skills to employers and clients.
+      </p>
+      <button class="btn-primary-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Get Certified →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">// faq</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div style="max-width:700px;margin:0 auto;" class="reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Who can join this course?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a open">
+          Students, developers, and professionals interested in AI-powered development. If you can use a computer, you can join.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need coding experience?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          No prior coding experience is required. The program starts from the fundamentals and ramps up progressively. Beginners are welcome.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are classes live or recorded?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          Classes are conducted live with recordings provided afterwards so you can revisit any session at your own pace.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What tools and AI will I learn to use?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          You will learn to work with modern AI coding assistants, prompt engineering techniques, and deploy apps using industry-standard tools and platforms.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is there a refund policy?
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          Yes, we offer a full refund within the first 7 days if you are not satisfied. No questions asked.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="container position-relative" style="z-index:1;">
+    <div class="reveal">
+      <span class="section-label">// enroll today</span>
+      <h2 class="section-title" style="font-size:clamp(36px,5vw,64px);margin-bottom:16px;">
+        Start Your AI<br>Development Journey
+      </h2>
+      <p style="color:var(--muted);font-size:18px;margin-bottom:36px;">
+        Join 500+ students already building with AI. Offer ends soon.
+      </p>
+      <div class="price-block" style="justify-content:center;margin-bottom:20px;">
+        <span class="price-old">₹19,999</span>
+        <span class="price-new">₹1,999</span>
+        <span class="price-badge">90% OFF</span>
+      </div>
+      <div class="timer-wrap" style="justify-content:center;margin-bottom:36px;">
+        <span style="color:var(--muted);">Offer expires in:</span>
+        <span class="t" id="th2">00</span>h
+        <span class="t" id="tm2">00</span>m
+        <span class="t" id="ts2">00</span>s
+      </div>
+      <button class="btn-primary-cta" style="font-size:18px;padding:18px 48px;">
+        Enroll Now — ₹1,999 →
+      </button>
+      <p style="color:var(--muted);font-size:13px;margin-top:16px;">
+        🔒 Secure payment &nbsp;·&nbsp; 7-day money back guarantee &nbsp;·&nbsp; Instant access
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY BOTTOM BAR -->
+<div id="sticky-bar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="sticky-price-old">₹19,999</span>
+    <span class="sticky-price-new">₹1,999</span>
+    <span class="sticky-badge">90% OFF</span>
+  </div>
+  <div class="sticky-divider"></div>
+  <div class="sticky-timer-wrap">
+    <span style="color:var(--muted);">Ends in:</span>
+    <span class="st" id="sth">00</span>h
+    <span class="st" id="stm">00</span>m
+    <span class="st" id="sts">00</span>s
+  </div>
+  <div class="sticky-divider"></div>
+  <button class="btn-primary-cta" style="padding:10px 28px;font-size:15px;" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Enroll Now →</button>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="font-size:18px;margin-bottom:8px;">Loop<span>Lab</span></div>
+    <p>© 2025 LoopLab Institute. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// COUNTDOWN TIMER
+function startTimer() {
+  var expiry = new Date().getTime() + 86400000;
+  function update() {
+    var now = new Date().getTime();
+    var d = expiry - now;
+    if (d < 0) return;
+    var h = Math.floor((d % (1000*60*60*24)) / (1000*60*60));
+    var m = Math.floor((d % (1000*60*60)) / (1000*60));
+    var s = Math.floor((d % (1000*60)) / 1000);
+    var hh = String(h).padStart(2,'0');
+    var mm = String(m).padStart(2,'0');
+    var ss = String(s).padStart(2,'0');
+    ['th','tm','ts','th2','tm2','ts2','sth','stm','sts'].forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = [hh,mm,ss][i%3];
+    });
+  }
+  update();
+  setInterval(update, 1000);
+}
+startTimer();
+
+// FAQ TOGGLE
+function toggleFaq(btn) {
+  var answer = btn.nextElementSibling;
+  var arrow = btn.querySelector('.faq-arrow');
+  var isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(function(a) { a.classList.remove('open'); });
+  document.querySelectorAll('.faq-arrow').forEach(function(a) { a.classList.remove('open'); });
+  if (!isOpen) {
+    answer.classList.add('open');
+    arrow.classList.add('open');
+  }
+}
+
+// SCROLL REVEAL
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
